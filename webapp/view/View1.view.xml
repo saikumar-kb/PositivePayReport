@@ -1,0 +1,27 @@
+<mvc:View xmlns:table="sap.ui.table" xmlns:smarttable="sap.ui.comp.smarttable" 
+xmlns:smartfilterbar="sap.ui.comp.smartfilterbar" controllerName="positivepayrpt.controller.View1"
+xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <smartfilterbar:SmartFilterBar id="idSFB" entitySet="ZI_PositivePay">
+                <smartfilterbar:controlConfiguration>
+                    <smartfilterbar:ControlConfiguration key="ChequeNo" visibleInAdvancedArea="true" />
+                    <smartfilterbar:ControlConfiguration key="BankAccount" visibleInAdvancedArea="true" />
+                    <smartfilterbar:ControlConfiguration key="CreationDate" visibleInAdvancedArea="true" />
+                </smartfilterbar:controlConfiguration>
+            </smartfilterbar:SmartFilterBar>
+            <smarttable:SmartTable id="SmartTable" smartFilterId="idSFB" entitySet="ZI_PositivePay" tableType="Table"
+                showRowCount="true" header="Product List">
+                <smarttable:customToolbar>
+                    <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        <Button
+                            text="Export"
+                            icon="sap-icon://excel-attachment"
+                            press=".onExportSelectedRows"/>
+                    </OverflowToolbar>
+                </smarttable:customToolbar>
+            </smarttable:SmartTable>
+        </content>
+    </Page>
+</mvc:View>
