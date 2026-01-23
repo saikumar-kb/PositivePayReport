@@ -53,12 +53,31 @@ sap.ui.define([
                     if (value === null || value === undefined) value = "";
 
                     // ✅ Format date fields to MM/DD/YYYY
+                    // if (value instanceof Date) {
+                    //     var oDateFormat = sap.ui.core.format.DateFormat.getDateInstance({ pattern: "MMddyy" });
+                    //     value = oDateFormat.format(value);
+                    // } 
                     if (value instanceof Date) {
-                        var oDateFormat = sap.ui.core.format.DateFormat.getDateInstance({ pattern: "MMddyyyy" });
-                        value = oDateFormat.format(value);
-                    } else if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+                        var oLocalDate = new Date(
+                            value.getFullYear(),
+                            value.getMonth(),
+                            value.getDate()
+                        );
+                        var oDateFormat = sap.ui.core.format.DateFormat.getDateInstance({
+                            pattern: "MMddyy"
+                        });
+                        value = oDateFormat.format(oLocalDate);
+                    }
+                    else if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
                         // handle ISO date string (e.g., "2025-11-11T00:00:00Z")
-                        var oParsedDate = new Date(value);
+
+                        // var oParsedDate = new Date(value);
+                        var aDateParts = value.split("T")[0].split("-"); // YYYY-MM-DD
+                        var oParsedDate = new Date(
+                            Number(aDateParts[0]),
+                            Number(aDateParts[1]) - 1,
+                            Number(aDateParts[2])
+                        );
                         if (!isNaN(oParsedDate)) {
                             var oDateFormat = sap.ui.core.format.DateFormat.getDateInstance({ 
                                 pattern: "MM/dd/yyyy" });
